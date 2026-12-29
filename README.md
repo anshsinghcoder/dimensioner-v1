@@ -1,13 +1,13 @@
 ## dimensioner v1 
-#Overview:
+## Overview:
 MAAP-1 is a parcel dimensioner: it measures length, width and height and calculates volumetric weight. Three VL53L0X time-of-flight sensors look at a box on a fixed base plate, and an ESP32 shows the result on an OLED. It is meant for small warehouses and shippers who cannot justify a commercial dimensioning system.
 
 How to use: power on, wait for MAAP-1 Ready, push the box into the bulged corner/ one that looks like  a L , press the measure button, read L, W, H and volumetric weight! simple as that ... 
 
-##Why i made it ? 
+## Why i made it ? 
 was lowkey mad at seeing how so many dimensioners are expensive as much as all your lungs and kidneys. Many small ware houses can't afford em. this is hail mary for them . saves manual innacuracy and time.
 
-## Wiring Diagram
+## Wiring points
 | From (ESP32 GPIO) | To | Rail |
 |---|---|---|
 | 21 (SDA), 22 (SCL) | OLED and all three VL53L0X | 3V3, GND |
@@ -21,7 +21,7 @@ was lowkey mad at seeing how so many dimensioners are expensive as much as all y
 | 26 | Status LED through 330 R | |
 
 
-##3D models :-
+## 3D models :-
 - [ ] [Maap 1 3d model](cad%20files/v1.f3z)
 - [ ] [PCB 3D model (STEP)](cad%20files/MAAP-1.step)
 - [ ] [Enclosure (STEP)](cad%20files/pcb%20mounting%20enclosure.step)
@@ -31,7 +31,7 @@ was lowkey mad at seeing how so many dimensioners are expensive as much as all y
 - [ ] [PCB layout (KiCad)](hardware/MAAP-1.kicad_pcb)
 
  
-#Bill of Materials (BOM)
+# Bill of Materials (BOM)
 Here is the complete Bill of Materials (BOM) to build your own.
 IF U WANT AMOUNTS IN DOLLARS PLEASE REFER TO BOM.CSV 
 

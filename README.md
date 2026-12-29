@@ -52,7 +52,7 @@ IF U WANT AMOUNTS IN DOLLARS PLEASE REFER TO BOM.CSV
 | **Hardware Kit (T-Nuts, M4 Bolts, Brackets)** | 1 | ₹350 | Local Hardware Supplier |
 
 
-<img width="626" height="485" alt="Screenshot 2026-09-20 234741" src="https://github.com/user-attachments/assets/a639a58a-78a5-470c-8494-fa35c04d0c86" />
+< />
 
 
 

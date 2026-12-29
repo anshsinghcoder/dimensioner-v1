@@ -1,34 +1,37 @@
-# dimensioner v1 
-MAAP 1 is a automated DIM system that costs 10 times less compared to the current options . 
-it is aluminum blasted but u can completely use fibre 3d printing for this . i have removed the wieging scale from research that most users dont need it. 
+## dimensioner v1 
+#Overview:
+MAAP-1 is a parcel dimensioner: it measures length, width and height and calculates volumetric weight. Three VL53L0X time-of-flight sensors look at a box on a fixed base plate, and an ESP32 shows the result on an OLED. It is meant for small warehouses and shippers who cannot justify a commercial dimensioning system.
 
-Overview:
-MAAP-1 Utilizes a custom ESP32-based PCB, 3 LiDAR sensors to  instantly calculate the length ,  height and width of any parcel .
-Designed for logistics, warehouses . i have included electronics components make sure u add it in your cad library. sorry though not much room for customisation many pins are used , feel free to play around with the scematics if u wish
-- it also features a camera system which snaps images along side the dim . how ever please make sure the camera module u use comes with a sd slot or just add a pin. 
+How to use: power on, wait for MAAP-1 Ready, push the box into the bulged corner/ one that looks like  a L , press the measure button, read L, W, H and volumetric weight! simple as that ... 
 
-Hardware Architecture
-1. Custom PCB (KiCad)
-The brains of the operation is a custom PCB designed to be attached anywhere in the frame it has a 2 hole enclosure that is also included .
+##Why i made it ? 
+was lowkey mad at seeing how so many dimensioners are expensive as much as all your lungs and kidneys. Many small ware houses can't afford em. this is hail mary for them . saves manual innacuracy and time.
 
-Microcontroller: ESP32-WROOM
-Power: 5V input, regulated to 3.3V via AMS1117 for logic.
-
-2. Mechanical Structure
-  - T-slot aluminum extrusion holding the overhead LiDAR .
-  - Dual forward-facing structural arms housing inward-facing LiDARs 
-  - control box housing the custom PCB, screen, buttons, and thermal printer.
-
-Repository Structure
-
-MAAP-1:
-- Firmware             # PLEASE CALIBRATE AS PER NEEDS 
-- Hardware            # KiCad PCB design files, Schematics, and Gerbers
-- Mechanical           # 3D files for the enclosure and arms PLEASE ADD THE PCB ENCLOSURE AND SCREEN WHERE YOU NEED .
-- README.md             # Project documentation
+## Wiring Diagram
+| From (ESP32 GPIO) | To | Rail |
+|---|---|---|
+| 21 (SDA), 22 (SCL) | OLED and all three VL53L0X | 3V3, GND |
+| 32 | XSHUT, length sensor | |
+| 33 | XSHUT, width sensor | |
+| 27 | XSHUT, height sensor | |
+| 25 | Measure button to GND | |
+| 17 (TX), 16 (RX) | ESP32-CAM serial RX, TX | CAM on 5 V, common GND |
+| 4 (TX), 35 (RX, through divider) | Printer RX, TX | Printer on its own supply, common GND |
+| 13 | Buzzer transistor base through 1 k | Buzzer on 5 V |
+| 26 | Status LED through 330 R | |
 
 
+##3D models :-
+- [ ] [Maap 1 3d model](cad%20files/v1.f3z)
+- [ ] [PCB 3D model (STEP)](cad%20files/MAAP-1.step)
+- [ ] [Enclosure (STEP)](cad%20files/pcb%20mounting%20enclosure.step)
+- [ ] [OLED module (STEP)](cad%20files/1.3%27%27%20OLED%20Display%20%2B%204%20Buttons.step)
+- [ ] [Firmware](firmaware/firmware.ino)
+- [ ] [Schematic (KiCad)](hardware/MAAP-1.kicad_sch)
+- [ ] [PCB layout (KiCad)](hardware/MAAP-1.kicad_pcb)
 
+ 
+#Bill of Materials (BOM)
 Here is the complete Bill of Materials (BOM) to build your own.
 IF U WANT AMOUNTS IN DOLLARS PLEASE REFER TO BOM.CSV 
 
